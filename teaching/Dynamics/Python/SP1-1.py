@@ -108,11 +108,22 @@ def update(myt):
     return toppoint, pospoint, velpoint,accpoint, posline, velline,accline
 
 
-ani = animation.FuncAnimation(fig, func=update, blit=True, interval=1000./30., frames=np.linspace(0,t[-1],300,endpoint=True))
-Writer = animation.writers['ffmpeg']
-writer = Writer(fps=30, metadata=dict(artist='Kevin Dusling'), bitrate=1800)
+fps = 60
+duration = t[-1] - t[0] # 6 seconds
+n_frames = int(duration * fps) + 1 # 181 frames (so t goes 0.00 to 6.00 cleanly)
 
-# 6. Save the animation
+ani = animation.FuncAnimation(
+    fig, 
+    func=update, 
+    blit=True, 
+    interval=1000.0 / fps, 
+    frames=np.linspace(t[0], t[-1], n_frames, endpoint=True)
+)
+
+Writer = animation.writers['ffmpeg']
+writer = Writer(fps=fps, metadata=dict(artist='Kevin Dusling'), bitrate=1800)
+
+# Save the animation
 ani.save('SP1-1.mp4', writer=writer)
 
 
